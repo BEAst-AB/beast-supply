@@ -6,7 +6,8 @@ and gives no warranties expressed or implied for any purpose.
 
 Last update: 2026 November release 3.1.0.
  -->
-<schema xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:u="utils" schemaVersion="iso" queryBinding="xslt2">
+<schema xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:u="utils" schemaVersion="iso"
+  queryBinding="xslt2">
   <title>Rules for Peppol BIS 3.0 Billing</title>
   <ns uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" prefix="cbc" />
   <ns uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" prefix="cac" />
@@ -49,16 +50,20 @@ Last update: 2026 November release 3.1.0.
 		else
 		'XX'" />
   <!-- -->
-  <let name="supplierCountryIsDE" value="(upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'DE')" />
-  <let name="customerCountryIsDE" value="(upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'DE')" />
+  <let name="supplierCountryIsDE"
+    value="(upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'DE')" />
+  <let name="customerCountryIsDE"
+    value="(upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'DE')" />
 
   <let name="documentCurrencyCode" value="/*/cbc:DocumentCurrencyCode" />
   <!-- Functions -->
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:gln" as="xs:boolean">
     <param name="val" />
     <variable name="length" select="string-length($val) - 1" />
-    <variable name="digits" select="reverse(for $i in string-to-codepoints(substring($val, 0, $length + 1)) return $i - 48)" />
-    <variable name="weightedSum" select="sum(for $i in (0 to $length - 1) return $digits[$i + 1] * (1 + ((($i + 1) mod 2) * 2)))" />
+    <variable name="digits"
+      select="reverse(for $i in string-to-codepoints(substring($val, 0, $length + 1)) return $i - 48)" />
+    <variable name="weightedSum"
+      select="sum(for $i in (0 to $length - 1) return $digits[$i + 1] * (1 + ((($i + 1) mod 2) * 2)))" />
     <sequence select="(10 - ($weightedSum mod 10)) mod 10 = number(substring($val, $length + 1, 1))" />
   </function>
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:slack" as="xs:boolean">
@@ -70,20 +75,25 @@ Last update: 2026 November release 3.1.0.
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:mod11" as="xs:boolean">
     <param name="val" />
     <variable name="length" select="string-length($val) - 1" />
-    <variable name="digits" select="reverse(for $i in string-to-codepoints(substring($val, 0, $length + 1)) return $i - 48)" />
-    <variable name="weightedSum" select="sum(for $i in (0 to $length - 1) return $digits[$i + 1] * (($i mod 6) + 2))" />
-    <sequence select="number($val) &gt; 0 and (11 - ($weightedSum mod 11)) mod 11 = number(substring($val, $length + 1, 1))" />
+    <variable name="digits"
+      select="reverse(for $i in string-to-codepoints(substring($val, 0, $length + 1)) return $i - 48)" />
+    <variable name="weightedSum"
+      select="sum(for $i in (0 to $length - 1) return $digits[$i + 1] * (($i mod 6) + 2))" />
+    <sequence
+      select="number($val) &gt; 0 and (11 - ($weightedSum mod 11)) mod 11 = number(substring($val, $length + 1, 1))" />
   </function>
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:mod97-0208" as="xs:boolean">
     <param name="val" />
     <variable name="checkdigits" select="substring($val,9,2)" />
-    <variable name="calculated_digits" select="xs:string(97 - (xs:integer(substring($val,1,8)) mod 97))" />
+    <variable name="calculated_digits"
+      select="xs:string(97 - (xs:integer(substring($val,1,8)) mod 97))" />
     <sequence select="number($checkdigits) = number($calculated_digits)" />
   </function>
   <function name="u:checkCodiceIPA" as="xs:boolean" xmlns="http://www.w3.org/1999/XSL/Transform">
     <param name="arg" as="xs:string?" />
     <variable name="allowed-characters">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</variable>
-    <sequence select="if ( (string-length(translate($arg, $allowed-characters, '')) = 0) and (string-length($arg) = 6) ) then true() else false()" />
+    <sequence
+      select="if ( (string-length(translate($arg, $allowed-characters, '')) = 0) and (string-length($arg) = 6) ) then true() else false()" />
   </function>
   <function name="u:checkCF" as="xs:boolean" xmlns="http://www.w3.org/1999/XSL/Transform">
     <param name="arg" as="xs:string?" />
@@ -138,7 +148,8 @@ Last update: 2026 November release 3.1.0.
     <param name="arg" as="xs:string" />
     <variable name="paese" select="substring($arg,1,2)" />
     <variable name="codice" select="substring($arg,3)" />
-    <sequence select="
+    <sequence
+      select="
 
 			if ( $paese = 'IT' or $paese = 'it' )
 			then
@@ -178,11 +189,13 @@ Last update: 2026 November release 3.1.0.
 																			then ( xs:integer(substring('0246813579', ( xs:integer(substring($arg,1,1)) +1 ) ,1)) )
 																			else ( xs:integer(substring($arg,1,1) ) )
 																		)" />
-    <sequence select="if ($tappo = 0) then $mapper else ( xs:integer($mapper) + u:addPIVA(substring(xs:string($arg),2), (if($pari=0) then 1 else 0) ) )" />
+    <sequence
+      select="if ($tappo = 0) then $mapper else ( xs:integer($mapper) + u:addPIVA(substring(xs:string($arg),2), (if($pari=0) then 1 else 0) ) )" />
   </function>
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:abn" as="xs:boolean">
     <param name="val" />
-    <sequence select="(
+    <sequence
+      select="(
 ((string-to-codepoints(substring($val,1,1)) - 49) * 10) +
 ((string-to-codepoints(substring($val,2,1)) - 48) * 1) +
 ((string-to-codepoints(substring($val,3,1)) - 48) * 3) +
@@ -200,10 +213,12 @@ Last update: 2026 November release 3.1.0.
   <!-- Functions and variable for Greek Rules -->
   <function xmlns="http://www.w3.org/1999/XSL/Transform" name="u:TinVerification" as="xs:boolean">
     <param name="val" as="xs:string" />
-    <variable name="digits" select="
+    <variable name="digits"
+      select="
 			for $ch in string-to-codepoints($val)
 			return codepoints-to-string($ch)" />
-    <variable name="checksum" select="
+    <variable name="checksum"
+      select="
 			(number($digits[8])*2) +
 			(number($digits[7])*4) +
 			(number($digits[6])*8) +
@@ -362,8 +377,10 @@ Last update: 2026 November release 3.1.0.
       <assert id="PEPPOL-EN16931-R042" test="false()" flag="fatal">[PEPPOL-EN16931-R042]-Allowance/charge
         percentage MUST be provided when allowance/charge base amount is provided.</assert>
     </rule>
-    <rule context="ubl-invoice:Invoice/cac:AllowanceCharge | ubl-invoice:Invoice/cac:InvoiceLine/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge">
-      <assert id="PEPPOL-EN16931-R040" test="
+    <rule
+      context="ubl-invoice:Invoice/cac:AllowanceCharge | ubl-invoice:Invoice/cac:InvoiceLine/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:AllowanceCharge | ubl-creditnote:CreditNote/cac:CreditNoteLine/cac:AllowanceCharge">
+      <assert id="PEPPOL-EN16931-R040"
+        test="
           not(cbc:MultiplierFactorNumeric and cbc:BaseAmount) or u:slack(if (cbc:Amount) then
             cbc:Amount
           else
@@ -376,7 +393,8 @@ Last update: 2026 November release 3.1.0.
         or 'false'</assert>
     </rule>
     <!-- Payment -->
-    <rule context="
+    <rule
+      context="
         cac:PaymentMeans[some $code in tokenize('49 59', '\s')
           satisfies normalize-space(cbc:PaymentMeansCode) = $code]">
       <assert id="PEPPOL-EN16931-R061" test="cac:PaymentMandate/cbc:ID" flag="fatal">[PEPPOL-EN16931-R061]-Mandate
@@ -404,12 +422,14 @@ Last update: 2026 November release 3.1.0.
     </rule>
     <!-- Line level - line extension amount -->
     <rule context="cac:InvoiceLine | cac:CreditNoteLine">
-      <let name="lineExtensionAmount" value="
+      <let name="lineExtensionAmount"
+        value="
           if (cbc:LineExtensionAmount) then
             xs:decimal(cbc:LineExtensionAmount)
           else
             0" />
-      <let name="quantity" value="
+      <let name="quantity"
+        value="
           if (/ubl-invoice:Invoice) then
             (if (cbc:InvoicedQuantity) then
               xs:decimal(cbc:InvoicedQuantity)
@@ -420,22 +440,26 @@ Last update: 2026 November release 3.1.0.
               xs:decimal(cbc:CreditedQuantity)
             else
               1)" />
-      <let name="priceAmount" value="
+      <let name="priceAmount"
+        value="
           if (cac:Price/cbc:PriceAmount) then
             xs:decimal(cac:Price/cbc:PriceAmount)
           else
             0" />
-      <let name="baseQuantity" value="
+      <let name="baseQuantity"
+        value="
           if (cac:Price/cbc:BaseQuantity and xs:decimal(cac:Price/cbc:BaseQuantity) != 0) then
             xs:decimal(cac:Price/cbc:BaseQuantity)
           else
             1" />
-      <let name="allowancesTotal" value="
+      <let name="allowancesTotal"
+        value="
           if (cac:AllowanceCharge[normalize-space(cbc:ChargeIndicator) = 'false']) then
             round(sum(cac:AllowanceCharge[normalize-space(cbc:ChargeIndicator) = 'false']/cbc:Amount/xs:decimal(.)) * 10 * 10) div 100
           else
             0" />
-      <let name="chargesTotal" value="
+      <let name="chargesTotal"
+        value="
           if (cac:AllowanceCharge[normalize-space(cbc:ChargeIndicator) = 'true']) then
             round(sum(cac:AllowanceCharge[normalize-space(cbc:ChargeIndicator) = 'true']/cbc:Amount/xs:decimal(.)) * 10 * 10) div 100
           else
@@ -468,7 +492,8 @@ Last update: 2026 November release 3.1.0.
     <!-- Price -->
     <rule context="cac:Price/cbc:BaseQuantity[@unitCode]">
       <let name="hasQuantity" value="../../cbc:InvoicedQuantity or ../../cbc:CreditedQuantity" />
-      <let name="quantity" value="
+      <let name="quantity"
+        value="
           if (/ubl-invoice:Invoice) then
             ../../cbc:InvoicedQuantity
           else
@@ -490,8 +515,10 @@ Last update: 2026 November release 3.1.0.
         test="matches(normalize-space(), '^[0-9]{9}$') and u:mod11(normalize-space())" flag="fatal">[PEPPOL-COMMON-R041]-Norwegian
         organization number MUST be stated in the correct format.</assert>
     </rule>
-    <rule context="cbc:EndpointID[@schemeID = '0184'] | cac:PartyIdentification/cbc:ID[@schemeID = '0184'] | cbc:CompanyID[@schemeID = '0184']">
-      <assert id="PEPPOL-COMMON-R042" test="(string-length(string()) = 10 and substring(string(), 1, 2) = 'DK' and string-length(translate(substring(string(), 3, 8), '1234567890', '')) = 0)
+    <rule
+      context="cbc:EndpointID[@schemeID = '0184'] | cac:PartyIdentification/cbc:ID[@schemeID = '0184'] | cbc:CompanyID[@schemeID = '0184']">
+      <assert id="PEPPOL-COMMON-R042"
+        test="(string-length(string()) = 10 and substring(string(), 1, 2) = 'DK' and string-length(translate(substring(string(), 3, 8), '1234567890', '')) = 0)
                or
               (string-length(string()) = 8) and (string-length(translate(substring(string(), 1, 8),'1234567890', '')) = 0)"
         flag="fatal">[PEPPOL-COMMON-R042]-Danish organization number (CVR) MUST be stated in the
@@ -644,8 +671,10 @@ correct format.
   </pattern>
   <!-- DENMARK -->
   <pattern>
-    <let name="DKSupplierCountry" value="concat(ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode, ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)" />
-    <let name="DKCustomerCountry" value="concat(ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode, ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)" />
+    <let name="DKSupplierCountry"
+      value="concat(ubl-creditnote:CreditNote/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode, ubl-invoice:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)" />
+    <let name="DKCustomerCountry"
+      value="concat(ubl-creditnote:CreditNote/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode, ubl-invoice:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)" />
     <!-- Document level -->
     <rule
       context="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK'] | ubl-invoice:Invoice[$DKSupplierCountry = 'DK']">
@@ -665,8 +694,10 @@ correct format.
         flag="fatal">[DK-R-016]-For Danish Suppliers, a Credit note cannot have a negative total
         (PayableAmount)</assert>
     </rule>
-    <rule context="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification">
-      <assert id="DK-R-013" test="not((boolean(cbc:ID))
+    <rule
+      context="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:AccountingCustomerParty/cac:Party/cac:PartyIdentification">
+      <assert id="DK-R-013"
+        test="not((boolean(cbc:ID))
 						 and (normalize-space(cbc:ID/@schemeID) = '')
 						)"
         flag="fatal">[DK-R-013]-For Danish Suppliers it is mandatory to use schemeID when
@@ -741,8 +772,10 @@ correct format.
         (DK CVR-number) when PartyLegalEntity/CompanyID is used for AccountingCustomerParty</assert>
     </rule>
     <!-- Line level -->
-    <rule context="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:CreditNoteLine | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:InvoiceLine">
-      <assert id="DK-R-003" test="not((cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID = 'TST')
+    <rule
+      context="ubl-creditnote:CreditNote[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:CreditNoteLine | ubl-invoice:Invoice[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']/cac:InvoiceLine">
+      <assert id="DK-R-003"
+        test="not((cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listID = 'TST')
 						and not((cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '19.05.01')
 							   or (cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '19.0501')
                                or (cac:Item/cac:CommodityClassification/cbc:ItemClassificationCode/@listVersionID = '26.08.01')
@@ -754,7 +787,8 @@ correct format.
     </rule>
     <!-- Mix level -->
     <rule context="cac:AllowanceCharge[$DKSupplierCountry = 'DK' and $DKCustomerCountry = 'DK']">
-      <assert id="DK-R-004" test="not((cbc:AllowanceChargeReasonCode = 'ZZZ')
+      <assert id="DK-R-004"
+        test="not((cbc:AllowanceChargeReasonCode = 'ZZZ')
 						and not(((string-length(normalize-space(cbc:AllowanceChargeReason/text())) = 4)
 								and (number(cbc:AllowanceChargeReason) &gt;= 0)
 								and (number(cbc:AllowanceChargeReason) &lt;= 9999)) or
@@ -862,7 +896,8 @@ correct format.
   <let name="isGreekReceiver" value="($customerCountry ='GR') or ($customerCountry ='EL')" />
   <let name="isGreekSenderandReceiver" value="$isGreekSender and $isGreekReceiver" />
   <!-- Test only accounting Supplier Country -->
-  <let name="accountingSupplierCountry" value="
+  <let name="accountingSupplierCountry"
+    value="
     if (/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)) then
     upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 1, 2)))
     else
@@ -875,7 +910,8 @@ correct format.
     <let name="dateRegExp" value="'^(0?[1-9]|[12][0-9]|3[01])[-\\/ ]?(0?[1-9]|1[0-2])[-\\/ ]?(19|20)[0-9]{2}'" />
     <let name="tokenizedUblIssueDate" value="tokenize(/*/cbc:IssueDate,'-')" />
     <!-- Invoice ID -->
-    <rule context="/ubl-invoice:Invoice/cbc:ID[$isGreekSender] | /ubl-creditnote:CreditNote/cbc:ID[$isGreekSender]">
+    <rule
+      context="/ubl-invoice:Invoice/cbc:ID[$isGreekSender] | /ubl-creditnote:CreditNote/cbc:ID[$isGreekSender]">
       <let name="IdSegments" value="tokenize(.,'\|')" />
       <assert id="GR-R-001-1" test="count($IdSegments) = 6" flag="fatal">[GR-R-001-1]- When the
         Supplier is Greek, the Invoice Id MUST consist of 6 segments</assert>
@@ -903,7 +939,8 @@ correct format.
         Suppliers must provide their full name as they are registered in the Greek Business Registry
         (G.E.MH.) as a legal entity or in the Tax Registry as a natural person </assert>
       <!-- Supplier VAT Mandatory -->
-      <assert id="GR-S-011" test="count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
+      <assert id="GR-S-011"
+        test="count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
 				                        substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,1,2) = 'EL' and
 				                        u:TinVerification(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3))"
         flag="warning">[GR-S-011]-Greek suppliers SHOULD provide their Seller Tax Registration Number,
@@ -917,7 +954,8 @@ correct format.
         valid TIN number</assert>
     </rule>
     <!-- Document Reference Rules (existence of MARK and Invoice Verification URL) -->
-    <rule context="/ubl-invoice:Invoice[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')] | /ubl-creditnote:CreditNote[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')]">
+    <rule
+      context="/ubl-invoice:Invoice[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')] | /ubl-creditnote:CreditNote[$isGreekSender and ( /*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode = 'GR')]">
       <!-- ΜARK Rules -->
       <assert id="GR-R-004-1"
         test="count(cac:AdditionalDocumentReference[cbc:DocumentDescription = '##M.AR.K##'])=1"
@@ -963,7 +1001,8 @@ correct format.
   <pattern>
     <!-- VAT Number Rules -->
     <rule context="cac:AccountingCustomerParty[$isGreekSenderandReceiver]/cac:Party">
-      <assert id="GR-R-006" test="count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
+      <assert id="GR-R-006"
+        test="count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
 				                        substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,1,2) = 'EL' and
 				                        u:TinVerification(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3))"
         flag="fatal">[GR-R-006]-Greek Suppliers must provide the VAT number of the buyer, if the
@@ -1046,9 +1085,12 @@ correct format.
   </pattern>
   <!-- NETHERLANDS -->
   <pattern>
-    <let name="supplierCountryIsNL" value="(upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
-    <let name="customerCountryIsNL" value="(upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
-    <let name="taxRepresentativeCountryIsNL" value="(upper-case(normalize-space(/*/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
+    <let name="supplierCountryIsNL"
+      value="(upper-case(normalize-space(/*/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
+    <let name="customerCountryIsNL"
+      value="(upper-case(normalize-space(/*/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
+    <let name="taxRepresentativeCountryIsNL"
+      value="(upper-case(normalize-space(/*/cac:TaxRepresentativeParty/cac:PostalAddress/cac:Country/cbc:IdentificationCode)) = 'NL')" />
     <rule context="cbc:CreditNoteTypeCode[$supplierCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-9
        This rule has changed: since 384 is not an allowed invoice type code in PEPPOL BIS,
@@ -1066,21 +1108,24 @@ correct format.
         (cac:AccountingSupplierParty/cac:Party/cac:PostalAddress) MUST contain street name
         (cbc:StreetName), city (cbc:CityName) and post code (cbc:PostalZone)</assert>
     </rule>
-    <rule context="cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL]">
+    <rule
+      context="cac:AccountingSupplierParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-1 -->
       <assert id="NL-R-003"
         test="(contains(concat(' ', string-join(@schemeID, ' '), ' '), ' 0106 ') or contains(concat(' ', string-join(@schemeID, ' '), ' '), ' 0190 ')) and (normalize-space(.) != '')"
         flag="fatal">[NL-R-003]-For suppliers in the Netherlands, the legal entity identifier MUST
         be either a KVK or OIN number (schemeID 0106 or 0190)</assert>
     </rule>
-    <rule context="cac:AccountingCustomerParty/cac:Party/cac:PostalAddress[$supplierCountryIsNL and $customerCountryIsNL]">
+    <rule
+      context="cac:AccountingCustomerParty/cac:Party/cac:PostalAddress[$supplierCountryIsNL and $customerCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-4 -->
       <assert id="NL-R-004" test="cbc:StreetName and cbc:CityName and cbc:PostalZone" flag="fatal">[NL-R-004]-For
         suppliers in the Netherlands, if the customer is in the Netherlands, the customer address
         (cac:AccountingCustomerParty/cac:Party/cac:PostalAddress) MUST contain the street name
         (cbc:StreetName), the city (cbc:CityName) and post code (cbc:PostalZone)</assert>
     </rule>
-    <rule context="cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL and $customerCountryIsNL]">
+    <rule
+      context="cac:AccountingCustomerParty/cac:Party/cac:PartyLegalEntity/cbc:CompanyID[$supplierCountryIsNL and $customerCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-10 -->
       <assert id="NL-R-005"
         test="(contains(concat(' ', string-join(@schemeID, ' '), ' '), ' 0106 ') or contains(concat(' ', string-join(@schemeID, ' '), ' '), ' 0190 ')) and (normalize-space(.) != '')"
@@ -1088,7 +1133,8 @@ correct format.
         Netherlands, the customer's legal entity identifier MUST be either a KVK or OIN number
         (schemeID 0106 or 0190)</assert>
     </rule>
-    <rule context="cac:TaxRepresentativeParty/cac:PostalAddress[$supplierCountryIsNL and $taxRepresentativeCountryIsNL]">
+    <rule
+      context="cac:TaxRepresentativeParty/cac:PostalAddress[$supplierCountryIsNL and $taxRepresentativeCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-5 -->
       <assert id="NL-R-006" test="cbc:StreetName and cbc:CityName and cbc:PostalZone" flag="fatal">[NL-R-006]-For
         suppliers in the Netherlands, if the fiscal representative is in the Netherlands, the
@@ -1104,7 +1150,8 @@ correct format.
     </rule>
     <rule context="cac:PaymentMeans[$supplierCountryIsNL and $customerCountryIsNL]">
       <!-- Original rule in NLCIUS: BR-NL-12 -->
-      <assert id="NL-R-008" test="normalize-space(cbc:PaymentMeansCode) = '30' or
+      <assert id="NL-R-008"
+        test="normalize-space(cbc:PaymentMeansCode) = '30' or
         normalize-space(cbc:PaymentMeansCode) = '48' or
         normalize-space(cbc:PaymentMeansCode) = '49' or
         normalize-space(cbc:PaymentMeansCode) = '57' or
@@ -1337,33 +1384,39 @@ correct format.
     <let name="eaid"
       value="tokenize('0002 0007 0009 0060 0088 0096 0097 0106 0130 0135 0142 0151 0158 0183 0184 0188 0190 0191 0192 0195 0196 0198 0199 0200 0201 0204 0208 0209 0210 0211 0216 0218 0221 0225 0230 0235 0240 0242 0244 0245 0246 0248 9910 9913 9914 9915 9918 9919 9920 9922 9923 9924 9925 9926 9927 9928 9929 9930 9931 9932 9933 9934 9935 9936 9937 9938 9939 9940 9941 9942 9943 9944 9945 9946 9947 9948 9949 9950 9951 9952 9953 9957 9959', '\s')" />
     <rule context="cbc:EmbeddedDocumentBinaryObject[@mimeCode]">
-      <assert id="PEPPOL-EN16931-CL001" test="
+      <assert id="PEPPOL-EN16931-CL001"
+        test="
           some $code in $MIMECODE
             satisfies @mimeCode = $code"
         flag="fatal">[PEPPOL-EN16931-CL001]-Mime code MUST be according to subset of IANA code list.</assert>
     </rule>
     <rule context="cac:AllowanceCharge[cbc:ChargeIndicator = 'false']/cbc:AllowanceChargeReasonCode">
-      <assert id="PEPPOL-EN16931-CL002" test="
+      <assert id="PEPPOL-EN16931-CL002"
+        test="
           some $code in $UNCL5189
             satisfies normalize-space(text()) = $code"
         flag="fatal">[PEPPOL-EN16931-CL002]-Reason code MUST be according to subset of UNCL 5189
         D.16B.</assert>
     </rule>
     <rule context="cac:AllowanceCharge[cbc:ChargeIndicator = 'true']/cbc:AllowanceChargeReasonCode">
-      <assert id="PEPPOL-EN16931-CL003" test="
+      <assert id="PEPPOL-EN16931-CL003"
+        test="
           some $code in $UNCL7161
             satisfies normalize-space(text()) = $code"
         flag="fatal">[PEPPOL-EN16931-CL003]-Reason code MUST be according to UNCL 7161 D.16B.</assert>
     </rule>
     <rule context="cac:InvoicePeriod/cbc:DescriptionCode">
-      <assert id="PEPPOL-EN16931-CL006" test="
+      <assert id="PEPPOL-EN16931-CL006"
+        test="
           some $code in $UNCL2005
             satisfies normalize-space(text()) = $code"
         flag="fatal">[PEPPOL-EN16931-CL006]-Invoice period description code MUST be according to
         UNCL 2005 D.16B.</assert>
     </rule>
-    <rule context="cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount">
-      <assert id="PEPPOL-EN16931-CL007" test="
+    <rule
+      context="cbc:Amount | cbc:BaseAmount | cbc:PriceAmount | cbc:TaxAmount | cbc:TaxableAmount | cbc:LineExtensionAmount | cbc:TaxExclusiveAmount | cbc:TaxInclusiveAmount | cbc:AllowanceTotalAmount | cbc:ChargeTotalAmount | cbc:PrepaidAmount | cbc:PayableRoundingAmount | cbc:PayableAmount">
+      <assert id="PEPPOL-EN16931-CL007"
+        test="
           some $code in $ISO4217
             satisfies @currencyID = $code"
         flag="fatal">[PEPPOL-EN16931-CL007]-Currency code must be according to ISO 4217:2005</assert>
@@ -1396,7 +1449,8 @@ correct format.
         date MUST be formatted YYYY-MM-DD.</assert>
     </rule>
     <rule context="cbc:EndpointID[@schemeID]">
-      <assert id="PEPPOL-EN16931-CL008" test="
+      <assert id="PEPPOL-EN16931-CL008"
+        test="
         some $code in $eaid
         satisfies @schemeID = $code" flag="fatal">[PEPPOL-EN16931-CL008]-Electronic
         address identifier scheme must be from the codelist "Electronic Address Identifier Scheme"</assert>
