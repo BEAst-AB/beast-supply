@@ -2,10 +2,10 @@
  
 PROJECT=$(dirname $(readlink -f "$0"))
 
-POACCBASEURL="https://raw.githubusercontent.com/OpenPEPPOL/poacc-upgrade-3/2026-Q2-QA2/structure/syntax/"
+POACCBASEURL="https://raw.githubusercontent.com/OpenPEPPOL/poacc-upgrade-3/2026-Q4-QA2/structure/syntax"
 echo $POACCBASEURL
 
-LOGISTICSBASEURL="https://raw.githubusercontent.com/OpenPEPPOL/logistics-bis/update_import_branch/structure/syntax/"
+LOGISTICSBASEURL="https://raw.githubusercontent.com/OpenPEPPOL/logistics-bis/2026-Q4-QA2/structure/syntax"
 echo $LOGISTICSBASEURL
  
 # Delete target folder if found
@@ -22,7 +22,7 @@ docker pull atomgraph/saxon
 # Transform the files in source dir to syntax.
 echo "Generating documentation: Invoice"
 docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
-    -s:https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/2026-Q2-QA2/structure/syntax/ubl-invoice.xml \
+    -s:https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/2026-Q4-QA2/structure/syntax/ubl-invoice.xml \
     -xsl:/src/tools/create-syntax-with-overrides.xsl \
     -o:/src/structure/syntax/ubl-invoice.xml \
     varOverrideSample=/src/structure/source/ubl-invoice.xml -ext:on --allow-external-functions:on
@@ -118,6 +118,20 @@ docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgra
     -o:/src/structure/syntax/ubl-receipt-advice.xml \
     varOverrideSample=/src/structure/source/ubl-receipt-advice.xml -ext:on --allow-external-functions:on
 
+echo "Generating documentation: Application Response"
+docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
+    -s:$LOGISTICSBASEURL/ubl-application-response.xml \
+    -xsl:/src/tools/create-syntax-with-overrides.xsl \
+    -o:/src/structure/syntax/ubl-application-response.xml \
+    varOverrideSample=/src/structure/source/ubl-application-response.xml -ext:on --allow-external-functions:on
+
+echo "Generating documentation: Manifest"
+docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
+    -s:$LOGISTICSBASEURL/ubl-manifest.xml \
+    -xsl:/src/tools/create-syntax-with-overrides.xsl \
+    -o:/src/structure/syntax/ubl-manifest.xml \
+    varOverrideSample=/src/structure/source/ubl-manifest.xml -ext:on --allow-external-functions:on
+
 # Generate mapping documents.
  echo "Generating mapping documents: Invoice"
  docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
@@ -190,6 +204,16 @@ docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgra
     -s:/src/structure/syntax/ubl-receipt-advice.xml \
     -xsl:/src/tools/syntax-to-mappings.xsl \
     -o:/src/rules/mapping/ReceiptAdvice.xml -ext:on --allow-external-functions:on
+echo "Generating mapping documents: Application Response"
+docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
+    -s:/src/structure/syntax/ubl-application-response.xml \
+    -xsl:/src/tools/syntax-to-mappings.xsl \
+    -o:/src/rules/mapping/ApplicationResponse.xml -ext:on --allow-external-functions:on
+echo "Generating mapping documents: Manifest"
+docker run --rm -i -v $PROJECT:/src -v $PROJECT/target/generated:/target atomgraph/saxon \
+    -s:/src/structure/syntax/ubl-manifest.xml \
+    -xsl:/src/tools/syntax-to-mappings.xsl \
+    -o:/src/rules/mapping/Manifest.xml -ext:on --allow-external-functions:on
 
 # Create examples based on documentation.
 echo "Generating example: Invoice"

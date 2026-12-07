@@ -29,7 +29,7 @@
       <Element>
          <Term>cbc:ID</Term>
          <Name>Document identifier</Name>
-         <Description>BEAst: T0125/T6338, Despatch Advice Number. The normal rule is that one Despatch Advice contains information about one shipment. Exceptionally some accumulation may be made if all header information is common (same Vehicle, same Project, same Despatch- and Delivery Locations, same Despatch- and Delivery Dates).
+         <Description>BEAst: T0125/T6338, Despatch Advice Number. The normal rule is that one Despatch Advice contains information about one shipment.&amp;#10; Exceptionally some accumulation may be made if all header information is common (same Vehicle, same Project, same Despatch- and Delivery Locations, same Despatch- and Delivery Dates).
  Peppol: An transaction instance must contain an identifier. The identifier enables positive referencing the document instance for various purposes including referencing between transactions that are part of the same process.</Description>
          <DataType>Identifier</DataType>
          <Reference type="BUSINESS_TERM">tir16-003</Reference>
@@ -1771,7 +1771,7 @@
                      <Term>cbc:LicensePlateID</Term>
                      <Name>License plate identifier transport</Name>
                      <Description>BEAst: Used for Transport Information (T6008). In case there is no License Plate ID, as for machines, use the manufacturer's model number together with the machine-number.Multiple numbers should be separated by #
- Peppol: The licence plate(s) identifying the vehicle seperated by semicolon if there are more than one.</Description>
+ Peppol: The licence plate(s) identifying the vehicle seperated by # if there are more than one.</Description>
                      <Value type="EXAMPLE">DK-DF10958#DK-DF23314</Value>
                   </Element>
                </Element>
