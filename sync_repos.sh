@@ -39,6 +39,8 @@ sync_repo $BILLINGREPO $BILLINGBRANCH "rules/sch" "rules/sch"
 sync_repo $BILLINGREPO $BILLINGBRANCH "structure/syntax/part" "structure/syntax/part"
 sync_repo $POACCREPO $POACCBRANCH "rules/sch" "rules/sch"
 sync_repo $LOGISTICSREPO $LOGISTICSBRANCH "rules/sch" "rules/sch"
+# Common rules are owned by POACC; take them from POACC after Logistics so an older Logistics copy does not overwrite them
+sync_repo $POACCREPO $POACCBRANCH "rules/sch/parts/common/rules.sch" "rules/sch/parts/common/rules.sch"
 
 # Snippets
 
