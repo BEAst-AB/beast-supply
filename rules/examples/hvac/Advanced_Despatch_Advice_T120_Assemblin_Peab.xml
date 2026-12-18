@@ -1,6 +1,8 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
-<!--
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+  <!--
     Content:
     This file contains a test example of a UBL Despatch Advice.
 
@@ -23,7 +25,8 @@
   <cbc:ID>TEST-DA-20261211-001</cbc:ID>
   <cbc:IssueDate>2026-12-11</cbc:IssueDate>
   <cbc:IssueTime>11:00:00+01:00</cbc:IssueTime>
-  <cbc:Note>TESTEXEMPEL – inte för produktion. Order, sändning, kvantiteter och leveranstid är fiktiva.</cbc:Note>
+  <cbc:Note>TESTEXEMPEL – inte för produktion. Order, sändning, kvantiteter och leveranstid är
+    fiktiva.</cbc:Note>
   <cac:OrderReference>
     <cbc:ID>TEST-PO-20261210-001</cbc:ID>
   </cac:OrderReference>
@@ -79,6 +82,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>279164</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662791649</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -103,6 +109,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>257006</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662570060</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -127,6 +136,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>249597</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662495974</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -151,6 +163,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>225086</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662250863</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>

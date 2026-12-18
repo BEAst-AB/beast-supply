@@ -1,15 +1,20 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<Catalogue xmlns="urn:oasis:names:specification:ubl:schema:xsd:Catalogue-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
-<!--
+<Catalogue xmlns="urn:oasis:names:specification:ubl:schema:xsd:Catalogue-2"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+  <!--
     IMPORTANT: TEST EXAMPLE
     This file MUST NOT be used in production or transmitted through the Peppol network.
+
 
     Test Data and Limitations:
     - Peab's GLN is taken from the company list used for e-invoicing.
       Support for these Peppol message types has not been verified.
 
+
     - Seller's item identifiers are demonstration values,
       constructed using the prefix "DEMO-" followed by Lindab's item number.
+
 
     - Manufacturer's item identifiers are Lindab's actual item numbers.
 -->
@@ -50,6 +55,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>279164</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662791649</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -69,6 +77,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>257006</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662570060</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -88,6 +99,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>249597</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662495974</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
@@ -107,6 +121,9 @@
       <cac:ManufacturersItemIdentification>
         <cbc:ID>225086</cbc:ID>
       </cac:ManufacturersItemIdentification>
+      <cac:StandardItemIdentification>
+        <cbc:ID schemeID="0160">7319662250863</cbc:ID>
+      </cac:StandardItemIdentification>
       <cac:ManufacturerParty>
         <cac:PartyName>
           <cbc:Name>Lindab</cbc:Name>
