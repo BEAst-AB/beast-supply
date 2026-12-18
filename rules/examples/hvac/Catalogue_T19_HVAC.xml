@@ -6,15 +6,9 @@
     IMPORTANT: TEST EXAMPLE
     This file MUST NOT be used in production or transmitted through the Peppol network.
 
-
     Test Data and Limitations:
     - Peab's GLN is taken from the company list used for e-invoicing.
       Support for these Peppol message types has not been verified.
-
-
-    - Seller's item identifiers are demonstration values,
-      constructed using the prefix "DEMO-" followed by Lindab's item number.
-
 
     - Manufacturer's item identifiers are Lindab's actual item numbers.
 -->
@@ -29,6 +23,10 @@
     <cbc:StartDate>2026-12-11</cbc:StartDate>
     <cbc:EndDate>2026-12-31</cbc:EndDate>
   </cac:ValidityPeriod>
+  <!-- Reference back to the contract that this catalogue belongs to. -->
+  <cac:ReferencedContract>
+    <cbc:ID>CRT-7F4A2C91</cbc:ID>
+  </cac:ReferencedContract>
   <cac:ProviderParty>
     <cbc:EndpointID schemeID="0007">5567289177</cbc:EndpointID>
     <cac:PartyLegalEntity>
@@ -37,7 +35,7 @@
     </cac:PartyLegalEntity>
   </cac:ProviderParty>
   <cac:ReceiverParty>
-    <cbc:EndpointID schemeID="0088">7365560999205</cbc:EndpointID>
+    <cbc:EndpointID schemeID="0007">5560999202</cbc:EndpointID>
     <cac:PartyLegalEntity>
       <cbc:RegistrationName>Peab Sverige AB</cbc:RegistrationName>
       <cbc:CompanyID schemeID="0007">5560999202</cbc:CompanyID>
@@ -45,12 +43,19 @@
   </cac:ReceiverParty>
   <cac:CatalogueLine>
     <cbc:ID>1</cbc:ID>
-    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cbc:OrderableUnit>EA</cbc:OrderableUnit>
+    <cac:RequiredItemLocationQuantity>
+      <cbc:MinimumQuantity unitCode="EA">1</cbc:MinimumQuantity>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="SEK">1250.00</cbc:PriceAmount>
+        <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+      </cac:Price>
+    </cac:RequiredItemLocationQuantity>
     <cac:Item>
       <cbc:Description>Cirkulär ljuddämpare</cbc:Description>
       <cbc:Name>SLCU 125 600 GALV 50</cbc:Name>
       <cac:SellersItemIdentification>
-        <cbc:ID>DEMO-279164</cbc:ID>
+        <cbc:ID>279164</cbc:ID>
       </cac:SellersItemIdentification>
       <cac:ManufacturersItemIdentification>
         <cbc:ID>279164</cbc:ID>
@@ -58,21 +63,61 @@
       <cac:StandardItemIdentification>
         <cbc:ID schemeID="0160">7319662791649</cbc:ID>
       </cac:StandardItemIdentification>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST" listVersionID="26.0801" name="UNSPSC">40101700</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>Program Operator</cbc:Name>
+        <cbc:NameCode listID="IPNC">ProgramOperator</cbc:NameCode>
+        <cbc:Value>EPD Hub Limited</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Number</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDNumber</cbc:NameCode>
+        <cbc:Value>HUB-3263</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Product name</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDProductName</cbc:NameCode>
+        <cbc:Value>Lindab Circular Attenuators– SLCU</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD HR URL</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDHRURL</cbc:NameCode>
+        <cbc:Value>https://www.lindab.com/globalassets/commerce/lindabwebproductsdoc/assets/production/mzm5zdezotmtyje2yi00ode4lwizodatotbin2qwntvjnwfm/5250506567304349167/epd_hub-3263_slcu_2025-05-05.pdf</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>GWP GHG A1-3 vA2 EPD value</cbc:Name>
+        <cbc:NameCode listID="IPNC">GWP-GHG_A1-3_vA2</cbc:NameCode>
+        <cbc:Value>NA</cbc:Value>
+        <cbc:ValueQuantity unitCode="KGM">3.20</cbc:ValueQuantity>
+      </cac:AdditionalItemProperty>
       <cac:ManufacturerParty>
         <cac:PartyName>
-          <cbc:Name>Lindab</cbc:Name>
+          <cbc:Name>Lindab AB</cbc:Name>
         </cac:PartyName>
       </cac:ManufacturerParty>
+      <cac:Dimension>
+        <cbc:AttributeID>AAF</cbc:AttributeID>
+        <cbc:Measure unitCode="KGM">4.30</cbc:Measure>
+      </cac:Dimension>
     </cac:Item>
   </cac:CatalogueLine>
   <cac:CatalogueLine>
     <cbc:ID>2</cbc:ID>
-    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cbc:OrderableUnit>EA</cbc:OrderableUnit>
+    <cac:RequiredItemLocationQuantity>
+      <cbc:MinimumQuantity unitCode="EA">1</cbc:MinimumQuantity>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="SEK">145.00</cbc:PriceAmount>
+        <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+      </cac:Price>
+    </cac:RequiredItemLocationQuantity>
     <cac:Item>
       <cbc:Description>Cirkulär böj, 90°</cbc:Description>
       <cbc:Name>BU 125 90 GALV</cbc:Name>
       <cac:SellersItemIdentification>
-        <cbc:ID>DEMO-257006</cbc:ID>
+        <cbc:ID>257006</cbc:ID>
       </cac:SellersItemIdentification>
       <cac:ManufacturersItemIdentification>
         <cbc:ID>257006</cbc:ID>
@@ -80,21 +125,61 @@
       <cac:StandardItemIdentification>
         <cbc:ID schemeID="0160">7319662570060</cbc:ID>
       </cac:StandardItemIdentification>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST" listVersionID="26.0801" name="UNSPSC">40101700</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>Program Operator</cbc:Name>
+        <cbc:NameCode listID="IPNC">ProgramOperator</cbc:NameCode>
+        <cbc:Value>EPD Hub Limited</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Number</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDNumber</cbc:NameCode>
+        <cbc:Value>HUB-0837</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Product name</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDProductName</cbc:NameCode>
+        <cbc:Value>Lindab safe fittings</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD HR URL</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDHRURL</cbc:NameCode>
+        <cbc:Value>https://www.lindab.com/globalassets/commerce/lindabwebproductsdoc/assets/production/ogq1zjdhnmetnze5mc00m2i5lwe5ogutmjyznmflowvlnmix/5250519272384943429/epd_hub-0837_2025-05-20.pdf</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>GWP GHG A1-3 vA2 EPD value</cbc:Name>
+        <cbc:NameCode listID="IPNC">GWP-GHG_A1-3_vA2</cbc:NameCode>
+        <cbc:Value>NA</cbc:Value>
+        <cbc:ValueQuantity unitCode="KGM">3.41</cbc:ValueQuantity>
+      </cac:AdditionalItemProperty>
       <cac:ManufacturerParty>
         <cac:PartyName>
-          <cbc:Name>Lindab</cbc:Name>
+          <cbc:Name>Lindab AB</cbc:Name>
         </cac:PartyName>
       </cac:ManufacturerParty>
+      <cac:Dimension>
+        <cbc:AttributeID>AAF</cbc:AttributeID>
+        <cbc:Measure unitCode="KGM">0.48</cbc:Measure>
+      </cac:Dimension>
     </cac:Item>
   </cac:CatalogueLine>
   <cac:CatalogueLine>
     <cbc:ID>3</cbc:ID>
-    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cbc:OrderableUnit>EA</cbc:OrderableUnit>
+    <cac:RequiredItemLocationQuantity>
+      <cbc:MinimumQuantity unitCode="EA">1</cbc:MinimumQuantity>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="SEK">220.00</cbc:PriceAmount>
+        <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+      </cac:Price>
+    </cac:RequiredItemLocationQuantity>
     <cac:Item>
       <cbc:Description>Cirkulärt T-rör</cbc:Description>
       <cbc:Name>TCPU 125 125 GALV</cbc:Name>
       <cac:SellersItemIdentification>
-        <cbc:ID>DEMO-249597</cbc:ID>
+        <cbc:ID>249597</cbc:ID>
       </cac:SellersItemIdentification>
       <cac:ManufacturersItemIdentification>
         <cbc:ID>249597</cbc:ID>
@@ -102,21 +187,61 @@
       <cac:StandardItemIdentification>
         <cbc:ID schemeID="0160">7319662495974</cbc:ID>
       </cac:StandardItemIdentification>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST" listVersionID="26.0801" name="UNSPSC">40101700</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>Program Operator</cbc:Name>
+        <cbc:NameCode listID="IPNC">ProgramOperator</cbc:NameCode>
+        <cbc:Value>EPD Hub Limited</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Number</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDNumber</cbc:NameCode>
+        <cbc:Value>HUB-0837</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Product name</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDProductName</cbc:NameCode>
+        <cbc:Value>Lindab safe fittings</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD HR URL</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDHRURL</cbc:NameCode>
+        <cbc:Value>https://www.lindab.com/globalassets/commerce/lindabwebproductsdoc/assets/production/ogq1zjdhnmetnze5mc00m2i5lwe5ogutmjyznmflowvlnmix/5250519272384943429/epd_hub-0837_2025-05-20.pdf</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>GWP GHG A1-3 vA2 EPD value</cbc:Name>
+        <cbc:NameCode listID="IPNC">GWP-GHG_A1-3_vA2</cbc:NameCode>
+        <cbc:Value>NA</cbc:Value>
+        <cbc:ValueQuantity unitCode="KGM">3.41</cbc:ValueQuantity>
+      </cac:AdditionalItemProperty>
       <cac:ManufacturerParty>
         <cac:PartyName>
-          <cbc:Name>Lindab</cbc:Name>
+          <cbc:Name>Lindab AB</cbc:Name>
         </cac:PartyName>
       </cac:ManufacturerParty>
+      <cac:Dimension>
+        <cbc:AttributeID>AAF</cbc:AttributeID>
+        <cbc:Measure unitCode="KGM">0.44</cbc:Measure>
+      </cac:Dimension>
     </cac:Item>
   </cac:CatalogueLine>
   <cac:CatalogueLine>
     <cbc:ID>4</cbc:ID>
-    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cbc:OrderableUnit>EA</cbc:OrderableUnit>
+    <cac:RequiredItemLocationQuantity>
+      <cbc:MinimumQuantity unitCode="EA">1</cbc:MinimumQuantity>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="SEK">895.00</cbc:PriceAmount>
+        <cbc:BaseQuantity unitCode="EA">1</cbc:BaseQuantity>
+      </cac:Price>
+    </cac:RequiredItemLocationQuantity>
     <cac:Item>
       <cbc:Description>Lockad cirkulär kanal, 3 000 mm</cbc:Description>
       <cbc:Name>SRL 125 3000 GALV</cbc:Name>
       <cac:SellersItemIdentification>
-        <cbc:ID>DEMO-225086</cbc:ID>
+        <cbc:ID>225086</cbc:ID>
       </cac:SellersItemIdentification>
       <cac:ManufacturersItemIdentification>
         <cbc:ID>225086</cbc:ID>
@@ -124,11 +249,44 @@
       <cac:StandardItemIdentification>
         <cbc:ID schemeID="0160">7319662250863</cbc:ID>
       </cac:StandardItemIdentification>
+      <cac:CommodityClassification>
+        <cbc:ItemClassificationCode listID="TST" listVersionID="26.0801" name="UNSPSC">40101507</cbc:ItemClassificationCode>
+      </cac:CommodityClassification>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>Program Operator</cbc:Name>
+        <cbc:NameCode listID="IPNC">ProgramOperator</cbc:NameCode>
+        <cbc:Value>EPD Hub Limited</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Number</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDNumber</cbc:NameCode>
+        <cbc:Value>HUB-1016</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD Product name</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDProductName</cbc:NameCode>
+        <cbc:Value>Lindab circular ventilation duct, folded Lindab Safe &amp; Safe Click</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>EPD HR URL</cbc:Name>
+        <cbc:NameCode listID="IPNC">EPDHRURL</cbc:NameCode>
+        <cbc:Value>https://www.lindab.se/globalassets/commerce/lindabwebproductsdoc/assets/production/zwrmzjrjztatm2zizs00zgq0ltk2zdatmtljmtfknthiyzmy/5250476865986848967/epd_hub-1016_2025-04-01.pdf?v=1797122543</cbc:Value>
+      </cac:AdditionalItemProperty>
+      <cac:AdditionalItemProperty>
+        <cbc:Name>GWP GHG A1-3 vA2 EPD value</cbc:Name>
+        <cbc:NameCode listID="IPNC">GWP-GHG_A1-3_vA2</cbc:NameCode>
+        <cbc:Value>NA</cbc:Value>
+        <cbc:ValueQuantity unitCode="KGM">2.75</cbc:ValueQuantity>
+      </cac:AdditionalItemProperty>
       <cac:ManufacturerParty>
         <cac:PartyName>
-          <cbc:Name>Lindab</cbc:Name>
+          <cbc:Name>Lindab AB</cbc:Name>
         </cac:PartyName>
       </cac:ManufacturerParty>
+      <cac:Dimension>
+        <cbc:AttributeID>AAF</cbc:AttributeID>
+        <cbc:Measure unitCode="KGM">3.84</cbc:Measure>
+      </cac:Dimension>
     </cac:Item>
   </cac:CatalogueLine>
 </Catalogue>
