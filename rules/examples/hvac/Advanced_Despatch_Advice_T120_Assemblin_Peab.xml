@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<DespatchAdvice xmlns="urn:oasis:names:specification:ubl:schema:xsd:DespatchAdvice-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+<!--
+    Content:
+    This file contains a test example of a UBL Despatch Advice.
+
+    IMPORTANT:
+    This file is for testing and demonstration purposes only.
+    It MUST NOT be used in production or transmitted through the Peppol network.
+
+    Test Data and Limitations:
+    - Peab's GLN is taken from the company list used for e-invoicing.
+      Support for these Peppol message types has not been verified.
+
+    - Seller's item identifiers are demonstration values,
+      constructed using the prefix "DEMO-" followed by Lindab's item number.
+
+    - Manufacturer's item identifiers are Lindab's actual item numbers.
+-->
+
+  <cbc:CustomizationID>urn:fdc:peppol.eu:logistics:trns:advanced_despatch_advice:1</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:logistics:bis:despatch_advice_only:1</cbc:ProfileID>
+  <cbc:ID>TEST-DA-20261211-001</cbc:ID>
+  <cbc:IssueDate>2026-12-11</cbc:IssueDate>
+  <cbc:IssueTime>11:00:00+01:00</cbc:IssueTime>
+  <cbc:Note>TESTEXEMPEL – inte för produktion. Order, sändning, kvantiteter och leveranstid är fiktiva.</cbc:Note>
+  <cac:OrderReference>
+    <cbc:ID>TEST-PO-20261210-001</cbc:ID>
+  </cac:OrderReference>
+  <cac:DespatchSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0007">5567289177</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>Assemblin Ventilation AB</cbc:Name>
+      </cac:PartyName>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Assemblin Ventilation AB</cbc:RegistrationName>
+        <cbc:CompanyID schemeID="0007">5567289177</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:DespatchSupplierParty>
+  <cac:DeliveryCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">7365560999205</cbc:EndpointID>
+      <cac:PartyName>
+        <cbc:Name>Peab Sverige AB</cbc:Name>
+      </cac:PartyName>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Peab Sverige AB</cbc:RegistrationName>
+        <cbc:CompanyID schemeID="0007">5560999202</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:DeliveryCustomerParty>
+  <cac:Shipment>
+    <cbc:ID>TEST-SHIP-20261211-001</cbc:ID>
+    <cac:Delivery>
+      <cac:EstimatedDeliveryPeriod>
+        <cbc:StartDate>2026-12-14</cbc:StartDate>
+        <cbc:StartTime>08:00:00+01:00</cbc:StartTime>
+        <cbc:EndDate>2026-12-14</cbc:EndDate>
+        <cbc:EndTime>12:00:00+01:00</cbc:EndTime>
+      </cac:EstimatedDeliveryPeriod>
+    </cac:Delivery>
+  </cac:Shipment>
+  <cac:DespatchLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:DeliveredQuantity unitCode="H87">2</cbc:DeliveredQuantity>
+    <cac:OrderLineReference>
+      <cbc:LineID>1</cbc:LineID>
+      <cac:OrderReference>
+        <cbc:ID>TEST-PO-20261210-001</cbc:ID>
+      </cac:OrderReference>
+    </cac:OrderLineReference>
+    <cac:Item>
+      <cbc:Name>SLCU 125 600 GALV 50</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-279164</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>279164</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:DespatchLine>
+  <cac:DespatchLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:DeliveredQuantity unitCode="H87">8</cbc:DeliveredQuantity>
+    <cac:OrderLineReference>
+      <cbc:LineID>2</cbc:LineID>
+      <cac:OrderReference>
+        <cbc:ID>TEST-PO-20261210-001</cbc:ID>
+      </cac:OrderReference>
+    </cac:OrderLineReference>
+    <cac:Item>
+      <cbc:Name>BU 125 90 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-257006</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>257006</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:DespatchLine>
+  <cac:DespatchLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:DeliveredQuantity unitCode="H87">4</cbc:DeliveredQuantity>
+    <cac:OrderLineReference>
+      <cbc:LineID>3</cbc:LineID>
+      <cac:OrderReference>
+        <cbc:ID>TEST-PO-20261210-001</cbc:ID>
+      </cac:OrderReference>
+    </cac:OrderLineReference>
+    <cac:Item>
+      <cbc:Name>TCPU 125 125 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-249597</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>249597</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:DespatchLine>
+  <cac:DespatchLine>
+    <cbc:ID>4</cbc:ID>
+    <cbc:DeliveredQuantity unitCode="H87">6</cbc:DeliveredQuantity>
+    <cac:OrderLineReference>
+      <cbc:LineID>4</cbc:LineID>
+      <cac:OrderReference>
+        <cbc:ID>TEST-PO-20261210-001</cbc:ID>
+      </cac:OrderReference>
+    </cac:OrderLineReference>
+    <cac:Item>
+      <cbc:Name>SRL 125 3000 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-225086</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>225086</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:DespatchLine>
+</DespatchAdvice>

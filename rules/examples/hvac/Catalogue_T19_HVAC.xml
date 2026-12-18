@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Catalogue xmlns="urn:oasis:names:specification:ubl:schema:xsd:Catalogue-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2">
+<!--
+    IMPORTANT: TEST EXAMPLE
+    This file MUST NOT be used in production or transmitted through the Peppol network.
+
+    Test Data and Limitations:
+    - Peab's GLN is taken from the company list used for e-invoicing.
+      Support for these Peppol message types has not been verified.
+
+    - Seller's item identifiers are demonstration values,
+      constructed using the prefix "DEMO-" followed by Lindab's item number.
+
+    - Manufacturer's item identifiers are Lindab's actual item numbers.
+-->
+
+  <cbc:CustomizationID>urn:fdc:peppol.eu:poacc:trns:catalogue:3</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:poacc:bis:catalogue_wo_response:3</cbc:ProfileID>
+  <cbc:ID>TEST-CAT-20261211-001</cbc:ID>
+  <cbc:ActionCode>Add</cbc:ActionCode>
+  <cbc:Name>TEST – Lindab ventilationsartiklar, Assemblin till Peab</cbc:Name>
+  <cbc:IssueDate>2026-12-11</cbc:IssueDate>
+  <cac:ValidityPeriod>
+    <cbc:StartDate>2026-12-11</cbc:StartDate>
+    <cbc:EndDate>2026-12-31</cbc:EndDate>
+  </cac:ValidityPeriod>
+  <cac:ProviderParty>
+    <cbc:EndpointID schemeID="0007">5567289177</cbc:EndpointID>
+    <cac:PartyLegalEntity>
+      <cbc:RegistrationName>Assemblin Ventilation AB</cbc:RegistrationName>
+      <cbc:CompanyID schemeID="0007">5567289177</cbc:CompanyID>
+    </cac:PartyLegalEntity>
+  </cac:ProviderParty>
+  <cac:ReceiverParty>
+    <cbc:EndpointID schemeID="0088">7365560999205</cbc:EndpointID>
+    <cac:PartyLegalEntity>
+      <cbc:RegistrationName>Peab Sverige AB</cbc:RegistrationName>
+      <cbc:CompanyID schemeID="0007">5560999202</cbc:CompanyID>
+    </cac:PartyLegalEntity>
+  </cac:ReceiverParty>
+  <cac:CatalogueLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cac:Item>
+      <cbc:Description>Cirkulär ljuddämpare</cbc:Description>
+      <cbc:Name>SLCU 125 600 GALV 50</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-279164</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>279164</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:CatalogueLine>
+  <cac:CatalogueLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cac:Item>
+      <cbc:Description>Cirkulär böj, 90°</cbc:Description>
+      <cbc:Name>BU 125 90 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-257006</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>257006</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:CatalogueLine>
+  <cac:CatalogueLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cac:Item>
+      <cbc:Description>Cirkulärt T-rör</cbc:Description>
+      <cbc:Name>TCPU 125 125 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-249597</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>249597</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:CatalogueLine>
+  <cac:CatalogueLine>
+    <cbc:ID>4</cbc:ID>
+    <cbc:OrderableUnit>H87</cbc:OrderableUnit>
+    <cac:Item>
+      <cbc:Description>Lockad cirkulär kanal, 3 000 mm</cbc:Description>
+      <cbc:Name>SRL 125 3000 GALV</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>DEMO-225086</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ManufacturersItemIdentification>
+        <cbc:ID>225086</cbc:ID>
+      </cac:ManufacturersItemIdentification>
+      <cac:ManufacturerParty>
+        <cac:PartyName>
+          <cbc:Name>Lindab</cbc:Name>
+        </cac:PartyName>
+      </cac:ManufacturerParty>
+    </cac:Item>
+  </cac:CatalogueLine>
+</Catalogue>
