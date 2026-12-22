@@ -10,14 +10,15 @@ BEASt Supply Release Process
 
 5. Adjust the build.sh and sync repo.sh to import from upcoming branches (make sure they are updated with the latest, otherwise use MR-branches instead)
 
-6.  When development is done, do qa and the dev-team lead create a new branch from DEV (named the same as the Dev branch except MEMBER_REVIEW instead of DEV)
+6.  When development is done, Create new branch from DEv, named the same except QA1 instead of DEV. Do qa and the dev-team lead create a new branch from QA1 (named the same as the QA1 branch except MR instead of QA1)
 
 7. Let the memeber review have its process
 
-8. Get the member comments and adjust accordingly 
+8. Create a branch named QA2 instead of MR, Get the member comments and adjust accordingly. 
 
-9. Create a pull request from the memer review release to the release and on publication date: accept the pull request.
-adjust the import branches to import from the corresponding released branches in POACC and Logistics (i.e. change to "upcoming" if you are still using MR)
+9. Create a pull request from the QA2 release to the release branch. The release branch should be named the same as the QA2 but without the QA2, for example 2026-Q4-QA2 ->2026-Q4 and on publication date: accept the pull request.
+adjust the import branches to import from the corresponding released branches in POACC and Logistics (e.g. in this example, make sure the branch is importing from 2026-Q4 from both Logistics, upgrade and invoice in build.sh and synch_repos.sh)
+merge the released branch into both "upcoming" and a branch named as the actual release number (e.g. 4.0.8)
 
 10. on mandatory date - check that the main and master branches from POACC and Logistics are updated. Create a pull request towards main and ask or it to be reviewed by another team member and accepted.
 
