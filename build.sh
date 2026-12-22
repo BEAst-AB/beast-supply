@@ -320,5 +320,10 @@ docker run --rm -i \
 echo "Generating guides"
 docker run --rm -i -v $PROJECT:/documents -v $PROJECT/target:/target difi/asciidoctor
 
+# Google Analytics (GA4), same stream as beast.se. Override with the GA_ID environment variable; GA_ID="" builds without analytics
+GA_ID="${GA_ID:-G-G20SYHQBEE}"
+echo "Adding Google Analytics"
+docker run --rm -i -v $PROJECT:/src -w /src python:3-alpine python tools/add-analytics.py target/site --id "$GA_ID"
+
 echo "Fix ownership"
 docker run --rm -i -v $PROJECT:/src alpine:3.6 chown -R $(id -g $USER).$(id -g $USER) /src/target
